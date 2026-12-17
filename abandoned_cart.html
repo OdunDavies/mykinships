@@ -7,228 +7,356 @@
 <meta name="supported-color-schemes" content="light" />
 <link rel="icon" href="data:," />
 <title>Your MyKinships Account Is Almost Ready</title>
-<!--
-  MyKinships email — converted from the supplied Figma design.
-  Image assets (stored alongside this file):
-    images/mykinships-logo.png   — supplied logo (header + footer)
-    images/hero-family.jpg       — supplied hero family photo
-    images/family-selfie.jpg     — family selfie photo (cropped from design)
-    images/icons-row.png         — gift / video / tree-DNA / pot / photo row
-    images/divider-ornament.png  — ornamental divider
-    images/footer-wave.png       — footer wave edge
-    images/icon-facebook.png     — Facebook circle icon
-    images/icon-instagram.png    — Instagram circle icon
-    images/tree-watermark.png    — faint tree/DNA watermark behind plans title
-  Brand colors: #1c2110 (dark), #557C29 (green), #305328, #8ca74b.
-  All links are "#" placeholders — no URLs were supplied with the design.
--->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<!--
+  MyKinships email — 600px × 4004px, matched to Group 2147260022.png.
+  Supplied image paths:
+    images/Group%20(1).png
+    images/Group%20(2).png
+    images/Group.png
+    images/Footer_2.png
+    images/Vector.png
+    images/Vector%20(1).png
+    images/Vector%20(2).png
+    images/Vector%20(3).png
+    images/Vector%20(4).png
+    images/grandparents-parents-their-little-children-sit-together-bed-blue-room%202.png
+    images/Frame%202147260104.png
+  Fonts:
+    Headings & plan badges: Abygaer (with Cormorant Garamond fallback).
+    Body, buttons & footer text: Poppins.
+-->
 <style>
-  html, body { margin:0 !important; padding:0 !important; height:100% !important; width:100% !important; }
-  * { -ms-text-size-adjust:100%; -webkit-text-size-adjust:100%; }
+  @font-face {
+    font-family: 'Abygaer';
+    src: local('Abygaer'), local('Abygaer Regular'), local('Abygaer-Regular');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  html, body { margin:0 !important; padding:0 !important; width:100% !important; min-height:100%; background-color:#ffffff; }
+  * { -ms-text-size-adjust:100%; -webkit-text-size-adjust:100%; box-sizing:border-box; }
   table, td { mso-table-lspace:0pt !important; mso-table-rspace:0pt !important; border-collapse:collapse !important; }
-  img { -ms-interpolation-mode:bicubic; border:0; height:auto; line-height:100%; outline:none; text-decoration:none; }
+  img { -ms-interpolation-mode:bicubic; border:0; outline:none; text-decoration:none; display:block; }
   a { text-decoration:none; }
-  .card { border-collapse:separate !important; border-spacing:0 !important; }
+  .email-shell { width:600px; max-width:600px; margin:0 auto; background-color:#ffffff; overflow:hidden; }
+  .dark-surface {
+    background-color:#1c2110;
+    background-image:
+      linear-gradient(to bottom, rgba(28, 33, 16, 0) 68%, #1c2110 100%),
+      radial-gradient(ellipse at 18% 28%, rgba(74, 96, 38, 0.22) 0%, rgba(28, 33, 16, 0) 56%),
+      radial-gradient(ellipse at 82% 72%, rgba(62, 84, 32, 0.18) 0%, rgba(28, 33, 16, 0) 58%),
+      radial-gradient(ellipse at 50% 45%, rgba(16, 20, 8, 0.26) 0%, rgba(28, 33, 16, 0) 72%);
+  }
+  .plan-card-wrap { width:500px; margin:0 auto; position:relative; }
+  .plan-card-box {
+    width:100%;
+    border:1.5px solid #557C29;
+    border-radius:16px;
+    background-color:#ffffff;
+    position:relative;
+    z-index:1;
+    text-align:center;
+    padding:54px 32px 42px 32px;
+  }
   @media only screen and (max-width:620px) {
-    .email-container { width:100% !important; max-width:100% !important; }
-    .h-line-1 { font-size:20px !important; line-height:27px !important; letter-spacing:0 !important; }
-    .h-line-2 { font-size:30px !important; line-height:37px !important; }
-    .header-sub { font-size:15px !important; line-height:23px !important; padding-left:8px !important; padding-right:8px !important; }
-    .body-text { font-size:16px !important; line-height:25px !important; padding-left:26px !important; padding-right:26px !important; }
-    .section-title { font-size:25px !important; line-height:33px !important; }
-    .side-pad { padding-left:20px !important; padding-right:20px !important; }
-    .card { width:100% !important; }
-    .card-text { font-size:15px !important; line-height:24px !important; padding-left:22px !important; padding-right:22px !important; }
-    .btn-table { width:86% !important; }
-    .btn-link { font-size:14px !important; }
-    .icons-row { width:88% !important; }
-    .divider-img { width:92% !important; }
-    .footer-links { font-size:13px !important; line-height:22px !important; }
+    .email-shell { width:100% !important; max-width:100% !important; height:auto !important; overflow:visible !important; }
+    .header-box { height:auto !important; padding-left:16px !important; padding-right:16px !important; }
+    .h-line-1 { font-size:21px !important; line-height:28px !important; white-space:normal !important; }
+    .h-line-2 { font-size:31px !important; line-height:37px !important; white-space:normal !important; }
+    .header-sub { padding-left:10px !important; padding-right:10px !important; font-size:15px !important; line-height:23px !important; }
+    .hero-wrap { height:auto !important; }
+    .hero-img { width:100% !important; height:auto !important; aspect-ratio:600/496; }
+    .icons-wrap { height:auto !important; padding-left:12px !important; padding-right:12px !important; }
+    .icon-side, .icon-center { padding-left:9px !important; padding-right:9px !important; }
+    .icon-side img { width:34px !important; height:auto !important; }
+    .icon-center svg { width:44px !important; height:62px !important; }
+    .intro-wrap { height:auto !important; padding-left:24px !important; padding-right:24px !important; font-size:17px !important; line-height:27px !important; }
+    .divider-wrap { height:auto !important; padding-left:16px !important; padding-right:16px !important; }
+    .divider-img { width:100% !important; height:auto !important; }
+    .plans-title-wrap { height:auto !important; padding-left:16px !important; padding-right:16px !important; font-size:28px !important; line-height:37px !important; }
+    .selfie-wrap { height:auto !important; padding-left:20px !important; padding-right:20px !important; }
+    .selfie-img { width:100% !important; height:auto !important; }
+    .cards-pad { padding-left:20px !important; padding-right:20px !important; }
+    .plan-card-wrap { width:100% !important; height:auto !important; }
+    .plan-card-box { height:auto !important; padding:52px 22px 36px 22px !important; }
+    .plan-desc { font-size:17px !important; line-height:27px !important; }
+    .btn-cta { width:88% !important; max-width:386px !important; font-size:16px !important; }
+    .btn-card { width:92% !important; max-width:354px !important; font-size:16px !important; }
+    .btn-select { width:80% !important; max-width:300px !important; font-size:16px !important; }
+    .btn-hero { width:88% !important; max-width:368px !important; font-size:16px !important; }
+    .footer-td { height:auto !important; }
+    .footer-inner { padding-bottom:40px !important; }
   }
 </style>
 </head>
-<body style="margin:0; padding:0; word-spacing:normal; background-color:#ffffff;">
+<body style="margin:0; padding:0; background-color:#ffffff;">
 <div role="article" aria-roledescription="email" lang="en" style="width:100%; background-color:#ffffff;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;">
 <tr><td align="center" style="padding:0;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-<table role="presentation" class="email-container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; background-color:#ffffff; margin:0 auto;">
 
-  <!-- ===== HEADER ===== -->
-  <tr>
-    <td align="center" bgcolor="#1c2110" style="background-color:#1c2110; padding:34px 30px 0 30px;">
-      <img src="images/mykinships-logo.png" width="148" alt="MyKinships" style="display:block; width:148px; max-width:60%; height:auto;" />
-      <div class="h-line-1" style="font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:30px; line-height:38px; font-weight:500; letter-spacing:1px; color:#ffffff; text-align:center; padding-top:26px;">YOUR MYKINSHIPS ACCOUNT</div>
-      <div class="h-line-2" style="font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:44px; line-height:50px; font-weight:500; letter-spacing:2px; color:#ffffff; text-align:center;">IS ALMOST READY</div>
-      <div class="header-sub" style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:16px; line-height:25px; font-weight:300; color:#ffffff; text-align:center; padding:14px 70px 26px 70px;">Choose a subscription plan to start bringing your family&rsquo;s memories together.</div>
-      <!-- EXPLORE OUR PLANS (overlaps hero photo, as in design) -->
-      <table role="presentation" class="btn-table" width="360" cellpadding="0" cellspacing="0" border="0" align="center" style="width:360px; margin:0 auto -26px auto; position:relative; z-index:2;">
-        <tr><td align="center" bgcolor="#557C29" style="background-color:#557C29; border-radius:10px;">
-          <a class="btn-link" href="#" target="_blank" style="display:block; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:16px; line-height:20px; font-weight:700; letter-spacing:0.5px; color:#ffffff; text-align:center; padding:16px 20px; border-radius:10px;">EXPLORE OUR PLANS</a>
-        </td></tr>
-      </table>
-    </td>
-  </tr>
+<div class="email-shell" style="width:600px; max-width:600px; margin:0 auto; background-color:#ffffff; overflow:hidden;">
 
-  <!-- ===== HERO PHOTO ===== -->
-  <tr>
-    <td style="padding:0; font-size:0; line-height:0;">
-      <img src="images/hero-family.jpg" width="600" alt="Grandparents, parents and children together on a sofa, sharing photos and stories" style="display:block; width:100%; max-width:600px; height:auto;" />
-    </td>
-  </tr>
+  <!-- ===== HEADER (356px above hero seam; CTA overlaps hero by 31px) ===== -->
+  <div class="dark-surface header-box" style="width:100%; height:356px; padding:40px 20px 0 20px; text-align:center; position:relative; z-index:2;">
+    <!-- MyKinships Logo -->
+    <img src="images/Group%20(1).png" width="160" alt="MyKinships" style="display:block; width:160px; max-width:60%; height:auto; margin:0 auto;" />
 
-  <!-- ===== ICONS ROW ===== -->
-  <tr>
-    <td align="center" style="padding:30px 30px 6px 30px;">
-      <img class="icons-row" src="images/icons-row.png" width="430" alt="" style="display:block; width:430px; max-width:100%; height:auto;" />
-    </td>
-  </tr>
+    <div class="h-line-1" style="font-family:'Abygaer', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:33px; line-height:39px; font-weight:400; letter-spacing:0.2px; color:#ffffff; text-align:center; padding-top:26px; white-space:nowrap;">YOUR MYKINSHIPS ACCOUNT</div>
+    <div class="h-line-2" style="font-family:'Abygaer', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:46px; line-height:52px; font-weight:400; letter-spacing:0.6px; color:#ffffff; text-align:center; white-space:nowrap;">IS ALMOST READY</div>
+    <div class="header-sub" style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:17px; line-height:24px; font-weight:300; color:#ffffff; text-align:center; padding:12px 44px 0 44px;">Choose a subscription plan to start bringing<br />your family&rsquo;s memories together.</div>
 
-  <!-- ===== INTRO COPY ===== -->
-  <tr>
-    <td class="body-text" align="center" style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:18px; line-height:28px; font-weight:400; color:#1c2110; text-align:center; padding:20px 52px 28px 52px;">
-      Now that your account is set up, select a plan to start building your shared folders: your family&rsquo;s photos, videos, voice recordings and documents, all in one place, saving personal stories and preserving favorite recipes.
-    </td>
-  </tr>
+    <!-- Overlapping CTA button (31px above seam, 31px over hero image) -->
+    <div style="position:relative; z-index:4; padding-top:24px; margin-bottom:-31px; text-align:center;">
+      <a class="btn-hero" href="#" target="_blank" style="display:inline-block; width:368px; height:62px; line-height:62px; background-color:#557C29; border-radius:10px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:19px; font-weight:700; letter-spacing:0.4px; color:#ffffff; text-align:center;">EXPLORE OUR PLANS</a>
+    </div>
+  </div>
 
-  <!-- ===== SELECT A PLAN ===== -->
-  <tr>
-    <td align="center" style="padding:0 30px 34px 30px;">
-      <table role="presentation" class="btn-table" width="300" cellpadding="0" cellspacing="0" border="0" align="center" style="width:300px; margin:0 auto;">
-        <tr><td align="center" bgcolor="#557C29" style="background-color:#557C29; border-radius:10px;">
-          <a class="btn-link" href="#" target="_blank" style="display:block; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:16px; line-height:20px; font-weight:700; letter-spacing:0.5px; color:#ffffff; text-align:center; padding:16px 20px; border-radius:10px;">SELECT A PLAN</a>
-        </td></tr>
-      </table>
-    </td>
-  </tr>
+  <!-- ===== HERO PHOTO (496px) ===== -->
+  <div class="hero-wrap" style="width:600px; max-width:100%; height:496px; overflow:hidden; position:relative; z-index:1; line-height:0; font-size:0; background-color:#d8d5cc;">
+    <img class="hero-img" src="images/grandparents-parents-their-little-children-sit-together-bed-blue-room%202.png" width="600" height="496" alt="Grandparents, parents and children together on a sofa, sharing photos and stories" style="width:600px; max-width:100%; height:496px; object-fit:cover; object-position:center 66%; display:block;" />
+    <div aria-hidden="true" style="position:absolute; top:0; left:0; right:0; height:16%; min-height:52px; max-height:82px; background:linear-gradient(180deg, #1c2110 0%, rgba(28, 33, 16, 0.52) 38%, rgba(28, 33, 16, 0.18) 70%, rgba(28, 33, 16, 0) 100%); pointer-events:none; z-index:2;"></div>
+  </div>
 
-  <!-- ===== DIVIDER ===== -->
-  <tr>
-    <td align="center" style="padding:0 30px 30px 30px;">
-      <img class="divider-img" src="images/divider-ornament.png" width="500" alt="" style="display:block; width:500px; max-width:100%; height:auto;" />
-    </td>
-  </tr>
+  <!-- ===== ICONS ROW (126px) ===== -->
+  <div class="icons-wrap" style="width:100%; height:126px; padding:26px 30px 16px 30px; text-align:center; background-color:#ffffff;">
+    <table role="presentation" class="icons-table" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto; border-collapse:collapse;">
+      <tr>
+        <td align="center" valign="middle" class="icon-side" style="padding:0 18px;">
+          <img src="images/Vector%20(4).png" width="46" alt="" style="display:block; width:46px; max-width:100%; height:auto; margin:0 auto;" />
+        </td>
+        <td align="center" valign="middle" class="icon-side" style="padding:0 18px;">
+          <img src="images/Vector%20(3).png" width="50" alt="" style="display:block; width:50px; max-width:100%; height:auto; margin:0 auto;" />
+        </td>
+        <td align="center" valign="middle" class="icon-center" style="padding:0 18px;">
+          <svg viewBox="0 0 112 152" width="56" height="76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block; margin:0 auto;">
+            <!-- DNA Helix Rungs -->
+            <g fill="#284b26">
+              <rect x="44" y="75" width="20" height="2.4" rx="1.2" />
+              <rect x="38" y="80.5" width="32" height="2.4" rx="1.2" />
+              <rect x="34" y="86" width="40" height="2.4" rx="1.2" />
+              <rect x="33" y="91.5" width="42" height="2.4" rx="1.2" />
+              <rect x="34" y="97" width="40" height="2.4" rx="1.2" />
+              <rect x="36" y="102.5" width="36" height="2.4" rx="1.2" />
+              <rect x="40" y="108" width="28" height="2.4" rx="1.2" />
+              <rect x="45" y="113.5" width="18" height="2.4" rx="1.2" />
+              <rect x="46" y="130" width="16" height="2.4" rx="1.2" />
+              <rect x="40" y="135.5" width="28" height="2.4" rx="1.2" />
+              <rect x="34" y="141" width="40" height="2.4" rx="1.2" />
+            </g>
+            <!-- DNA Strands & Branches -->
+            <path d="M84 148 C78 128, 36 116, 35 94 C34 78, 68 62, 79 44 C73 68, 28 74, 27 94 C26 122, 72 126, 84 148 Z" fill="#284b26" />
+            <path d="M56 64 C66 66, 77 62, 86 64 C77 66, 68 70, 56 66 Z" fill="#284b26" />
+            <path d="M24 148 C30 128, 72 116, 73 94 C74 78, 40 62, 29 44 C35 68, 80 74, 81 94 C82 122, 36 126, 24 148 Z" fill="#829f46" />
+            <path d="M52 64 C42 66, 31 62, 22 64 C31 66, 40 70, 52 66 Z" fill="#829f46" />
+            <!-- Leaves with center veins -->
+            <g>
+              <path d="M22 64 C13 55, 2 62, 0 70 C10 72, 19 72, 22 64 Z" fill="#284b26" />
+              <path d="M22 64 C14 64, 7 66, 2 69" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" />
 
-  <!-- ===== PLANS TITLE ===== -->
-  <tr>
-    <td class="section-title" align="center" background="images/tree-watermark.png" style="font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:32px; line-height:41px; font-weight:500; letter-spacing:1px; color:#1c2110; text-align:center; padding:6px 40px 32px 40px; background-image:url('images/tree-watermark.png'); background-repeat:no-repeat; background-position:center center; background-size:150px auto;">
+              <path d="M29 66 C18 69, 14 81, 18 90 C27 83, 30 74, 29 66 Z" fill="#829f46" />
+              <path d="M28 66 C23 73, 21 81, 19 88" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" />
+
+              <path d="M23 58 C10 56, 4 46, 7 37 C17 41, 24 49, 23 58 Z" fill="#53782c" />
+              <path d="M22 57 C16 51, 12 45, 8 39" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" />
+
+              <path d="M29 41 C18 32, 6 38, 4 45 C14 48, 25 48, 29 41 Z" fill="#829f46" />
+              <path d="M28 41 C20 41, 13 42, 6 44" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" />
+
+              <path d="M31 36 C21 26, 22 14, 27 8 C37 16, 37 28, 31 36 Z" fill="#53782c" />
+              <path d="M31 35 C30 27, 29 19, 28 11" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" />
+
+              <path d="M34 40 C42 32, 54 36, 58 43 C47 47, 38 46, 34 40 Z" fill="#284b26" />
+              <path d="M35 40 C42 40, 49 41, 56 43" stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linecap="round" />
+
+              <path d="M62 56 C55 48, 49 52, 47 59 C54 62, 61 61, 62 56 Z" fill="#53782c" />
+              <path d="M61 56 C56 56, 52 57, 49 58" stroke="#ffffff" stroke-width="1" fill="none" stroke-linecap="round" />
+
+              <path d="M52 29 C46 18, 52 6, 59 0 C65 11, 62 24, 52 29 Z" fill="#284b26" />
+              <path d="M52 28 C55 20, 57 12, 59 3" stroke="#ffffff" stroke-width="1.3" fill="none" stroke-linecap="round" />
+
+              <path d="M78 39 C68 29, 55 32, 52 38 C61 45, 72 45, 78 39 Z" fill="#829f46" />
+              <path d="M76 39 C68 38, 61 38, 54 38" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" />
+
+              <path d="M79 36 C74 23, 81 12, 88 8 C94 20, 89 31, 79 36 Z" fill="#53782c" />
+              <path d="M79 35 C82 27, 85 19, 87 11" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" />
+
+              <path d="M84 42 C94 37, 102 44, 104 51 C95 53, 87 50, 84 42 Z" fill="#284b26" />
+              <path d="M85 43 C91 44, 97 46, 102 50" stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linecap="round" />
+
+              <path d="M88 60 C99 58, 104 49, 102 40 C93 45, 87 52, 88 60 Z" fill="#829f46" />
+              <path d="M89 59 C94 53, 98 48, 101 42" stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linecap="round" />
+
+              <path d="M86 64 C95 56, 106 62, 110 69 C100 72, 91 71, 86 64 Z" fill="#284b26" />
+              <path d="M87 64 C94 64, 101 66, 108 68" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" />
+
+              <path d="M81 66 C91 69, 95 81, 91 89 C82 82, 79 74, 81 66 Z" fill="#53782c" />
+              <path d="M82 66 C86 73, 88 80, 90 87" stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" />
+            </g>
+          </svg>
+        </td>
+        <td align="center" valign="middle" class="icon-side" style="padding:0 18px;">
+          <img src="images/Vector%20(1).png" width="48" alt="" style="display:block; width:48px; max-width:100%; height:auto; margin:0 auto;" />
+        </td>
+        <td align="center" valign="middle" class="icon-side" style="padding:0 18px;">
+          <img src="images/Vector%20(2).png" width="48" alt="" style="display:block; width:48px; max-width:100%; height:auto; margin:0 auto;" />
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ===== INTRO COPY (236px) ===== -->
+  <div class="intro-wrap" style="width:100%; height:236px; padding:12px 62px 36px 62px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:20px; line-height:31px; font-weight:400; color:#1c2110; text-align:center;">
+    Now that your account is set up, select a plan to start building your shared folders: your family&rsquo;s photos, videos, voice recordings and documents, all in one place, saving personal stories and preserving favorite recipes.
+  </div>
+
+  <!-- ===== SELECT A PLAN BUTTON (108px) ===== -->
+  <div style="width:100%; height:108px; padding:0 20px 46px 20px; text-align:center;">
+    <a class="btn-select" href="#" target="_blank" style="display:inline-block; width:300px; height:62px; line-height:62px; background-color:#557C29; border-radius:10px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:19px; font-weight:700; letter-spacing:0.4px; color:#ffffff; text-align:center;">SELECT A PLAN</a>
+  </div>
+
+  <!-- ===== ORNAMENTAL DIVIDER (80px) ===== -->
+  <div class="divider-wrap" style="width:100%; height:80px; padding:0 25px 40px 25px; text-align:center;">
+    <img class="divider-img" src="images/Group%20(2).png" width="540" alt="" style="display:block; width:540px; max-width:100%; height:auto; margin:0 auto;" />
+  </div>
+
+  <!-- ===== PLANS TITLE + WATERMARK (152px) ===== -->
+  <div class="plans-title-wrap" style="width:100%; height:152px; padding:18px 24px 38px 24px; text-align:center; position:relative;">
+    <!-- Faint DNA-tree watermark -->
+    <img src="images/Vector.png" width="150" alt="" style="position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:150px; height:auto; pointer-events:none; z-index:0;" />
+    <div style="position:relative; z-index:1; font-family:'Abygaer', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:37px; line-height:48px; font-weight:400; letter-spacing:0.4px; color:#1c2110; text-align:center;">
       FIND THE RIGHT PLAN<br />FOR YOUR FAMILY
-    </td>
-  </tr>
+    </div>
+  </div>
 
-  <!-- ===== FAMILY SELFIE ===== -->
-  <tr>
-    <td class="side-pad" align="center" style="padding:0 50px 58px 50px;">
-      <img src="images/family-selfie.jpg" width="500" alt="Three generations of a family taking a selfie together in their kitchen" style="display:block; width:100%; max-width:500px; height:auto; border-radius:16px;" />
-    </td>
-  </tr>
+  <!-- ===== FAMILY SELFIE (350px) ===== -->
+  <div class="selfie-wrap" style="width:100%; height:350px; padding:0 50px 56px 50px; position:relative; z-index:1; text-align:center;">
+    <img class="selfie-img" src="images/Frame%202147260104.png" width="500" height="294" alt="Three generations of a family taking a selfie together in their kitchen" style="width:500px; max-width:100%; height:294px; object-fit:cover; border-radius:16px; margin:0 auto; display:block;" />
+  </div>
 
-  <!-- ===== PLAN CARD: INDIVIDUAL ===== -->
-  <tr>
-    <td class="side-pad" align="center" style="padding:0 50px 0 50px;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto; position:relative; z-index:2;">
-        <tr><td align="center" bgcolor="#557C29" style="background-color:#557C29; border-radius:8px; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:24px; line-height:28px; font-weight:500; color:#ffffff; text-align:center; padding:9px 34px;">Individual</td></tr>
-      </table>
-      <table role="presentation" class="card" width="500" cellpadding="0" cellspacing="0" border="0" align="center" style="width:500px; max-width:100%; margin:-23px auto 0 auto; border:1.5px solid #557C29; border-radius:16px; border-collapse:separate; border-spacing:0; background-color:#ffffff;">
-        <tr><td align="center" style="padding:44px 20px 0 20px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:18px; line-height:24px; font-weight:700; color:#557C29; text-align:center;">20 GB storage</td></tr>
-        <tr><td class="card-text" align="center" style="padding:16px 42px 26px 42px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:17px; line-height:27px; font-weight:300; color:#557C29; text-align:center;">Ideal for individuals, couples and smaller households who want to organize photos, preserve recipes and build their family tree in one place.</td></tr>
-        <tr><td align="center" style="padding:0 20px 34px 20px;">
-          <table role="presentation" class="btn-table" width="348" cellpadding="0" cellspacing="0" border="0" align="center" style="width:348px; max-width:100%; margin:0 auto;">
-            <tr><td align="center" bgcolor="#557C29" style="background-color:#557C29; border-radius:10px;">
-              <a class="btn-link" href="#" target="_blank" style="display:block; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:16px; line-height:20px; font-weight:700; letter-spacing:0.5px; color:#ffffff; text-align:center; padding:16px 20px; border-radius:10px;">CHOOSE THIS PLAN</a>
-            </td></tr>
-          </table>
-        </td></tr>
-      </table>
-    </td>
-  </tr>
+  <!-- ===== PLAN CARDS ===== -->
+  <div class="cards-pad" style="padding:0 50px;">
 
-  <!-- ===== PLAN CARD: FAMILY ===== -->
-  <tr>
-    <td class="side-pad" align="center" style="padding:52px 50px 0 50px;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto; position:relative; z-index:2;">
-        <tr><td align="center" bgcolor="#557C29" style="background-color:#557C29; border-radius:8px; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:24px; line-height:28px; font-weight:500; color:#ffffff; text-align:center; padding:9px 40px;">Family</td></tr>
-      </table>
-      <table role="presentation" class="card" width="500" cellpadding="0" cellspacing="0" border="0" align="center" style="width:500px; max-width:100%; margin:-23px auto 0 auto; border:1.5px solid #557C29; border-radius:16px; border-collapse:separate; border-spacing:0; background-color:#ffffff;">
-        <tr><td align="center" style="padding:44px 20px 0 20px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:18px; line-height:24px; font-weight:700; color:#557C29; text-align:center;">50 GB Storage</td></tr>
-        <tr><td class="card-text" align="center" style="padding:16px 42px 26px 42px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:17px; line-height:27px; font-weight:300; color:#557C29; text-align:center;">For newlyweds, growing families and the relative who keeps everyone&rsquo;s memories. Invite your loved ones to share photos, add to the family tree and keep your family&rsquo;s memories together.</td></tr>
-        <tr><td align="center" style="padding:0 20px 34px 20px;">
-          <table role="presentation" class="btn-table" width="348" cellpadding="0" cellspacing="0" border="0" align="center" style="width:348px; max-width:100%; margin:0 auto;">
-            <tr><td align="center" bgcolor="#557C29" style="background-color:#557C29; border-radius:10px;">
-              <a class="btn-link" href="#" target="_blank" style="display:block; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:16px; line-height:20px; font-weight:700; letter-spacing:0.5px; color:#ffffff; text-align:center; padding:16px 20px; border-radius:10px;">CHOOSE THIS PLAN</a>
-            </td></tr>
-          </table>
-        </td></tr>
-      </table>
-    </td>
-  </tr>
-
-  <!-- ===== PLAN CARD: FAMILY PLUS ===== -->
-  <tr>
-    <td class="side-pad" align="center" style="padding:52px 50px 0 50px;">
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto; position:relative; z-index:2;">
-        <tr><td align="center" bgcolor="#557C29" style="background-color:#557C29; border-radius:8px; font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:24px; line-height:28px; font-weight:500; color:#ffffff; text-align:center; padding:9px 34px;">Family Plus</td></tr>
-      </table>
-      <table role="presentation" class="card" width="500" cellpadding="0" cellspacing="0" border="0" align="center" style="width:500px; max-width:100%; margin:-23px auto 0 auto; border:1.5px solid #557C29; border-radius:16px; border-collapse:separate; border-spacing:0; background-color:#ffffff;">
-        <tr><td align="center" style="padding:44px 20px 0 20px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:18px; line-height:24px; font-weight:700; color:#557C29; text-align:center;">200 GB Storage</td></tr>
-        <tr><td class="card-text" align="center" style="padding:16px 42px 26px 42px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:17px; line-height:27px; font-weight:300; color:#557C29; text-align:center;">For big families with years of photos and stories, bring more relatives and generations together. Build a richer family archive while making it easier for everyone to share, contribute, and stay connected.</td></tr>
-        <tr><td align="center" style="padding:0 20px 34px 20px;">
-          <table role="presentation" class="btn-table" width="348" cellpadding="0" cellspacing="0" border="0" align="center" style="width:348px; max-width:100%; margin:0 auto;">
-            <tr><td align="center" bgcolor="#557C29" style="background-color:#557C29; border-radius:10px;">
-              <a class="btn-link" href="#" target="_blank" style="display:block; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:16px; line-height:20px; font-weight:700; letter-spacing:0.5px; color:#ffffff; text-align:center; padding:16px 20px; border-radius:10px;">CHOOSE THIS PLAN</a>
-            </td></tr>
-          </table>
-        </td></tr>
-      </table>
-    </td>
-  </tr>
-
-  <!-- ===== DISCOVER OUR PLANS ===== -->
-  <tr>
-    <td align="center" style="padding:36px 30px 44px 30px;">
-      <table role="presentation" class="btn-table" width="386" cellpadding="0" cellspacing="0" border="0" align="center" style="width:386px; max-width:100%; margin:0 auto;">
-        <tr><td align="center" bgcolor="#557C29" style="background-color:#557C29; border-radius:10px;">
-          <a class="btn-link" href="#" target="_blank" style="display:block; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:16px; line-height:20px; font-weight:700; letter-spacing:0.5px; color:#ffffff; text-align:center; padding:16px 20px; border-radius:10px;">DISCOVER OUR PLANS</a>
-        </td></tr>
-      </table>
-    </td>
-  </tr>
-
-  <!-- ===== FOOTER WAVE ===== -->
-  <tr>
-    <td style="padding:0; font-size:0; line-height:0; background-color:#ffffff;">
-      <img src="images/footer-wave.png" width="600" alt="" style="display:block; width:100%; max-width:600px; height:auto;" />
-    </td>
-  </tr>
-
-  <!-- ===== FOOTER ===== -->
-  <tr>
-    <td align="center" bgcolor="#1c2110" style="background-color:#1c2110; padding:34px 30px 42px 30px;">
-      <img src="images/mykinships-logo.png" width="224" alt="MyKinships" style="display:block; width:224px; max-width:70%; height:auto; margin:0 auto;" />
-      <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:34px auto 0 auto;">
-        <tr>
-          <td style="padding:0 14px;">
-            <a href="#" target="_blank" style="display:block;"><img src="images/icon-facebook.png" width="42" height="42" alt="Facebook" style="display:block; width:42px; height:42px;" /></a>
-          </td>
-          <td style="padding:0 14px;">
-            <a href="#" target="_blank" style="display:block;"><img src="images/icon-instagram.png" width="42" height="42" alt="Instagram" style="display:block; width:42px; height:42px;" /></a>
-          </td>
-        </tr>
-      </table>
-      <div style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:15px; line-height:22px; font-weight:300; color:#ffffff; text-align:center; padding-top:30px;">2435 Iron Point Rd, Folsom, CA 95630</div>
-      <div style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:15px; line-height:22px; font-weight:300; color:#ffffff; text-align:center; padding-top:14px;">&copy; 2026, MyKinships</div>
-      <div class="footer-links" style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:14px; line-height:22px; font-weight:300; color:#ffffff; text-align:center; padding-top:16px;">
-        <a href="#" target="_blank" style="color:#ffffff; text-decoration:underline;">Privacy Policy</a>
-        &nbsp;&nbsp;|&nbsp;&nbsp;
-        <a href="#" target="_blank" style="color:#ffffff; text-decoration:underline;">Unsubscribe</a>
-        &nbsp;&nbsp;|&nbsp;&nbsp;
-        <a href="#" target="_blank" style="color:#ffffff; text-decoration:underline;">Terms and Conditions</a>
+    <!-- CARD 1: INDIVIDUAL (380px) -->
+    <div class="plan-card-wrap" style="width:500px; height:380px; margin:0 auto; position:relative;">
+      <div style="position:relative; z-index:2; text-align:center; margin-bottom:-26px; height:52px;">
+        <span style="display:inline-block; height:52px; line-height:52px; padding:0 30px; background-color:#557C29; border-radius:8px; font-family:'Abygaer', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:29px; font-weight:400; color:#ffffff; letter-spacing:0.2px;">Individual</span>
       </div>
-    </td>
-  </tr>
+      <div class="plan-card-box" style="height:354px; padding:54px 34px 40px 34px;">
+        <div style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:21px; line-height:26px; font-weight:700; color:#557C29; text-align:center;">20 GB storage</div>
+        <div class="plan-desc" style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:19.5px; line-height:29px; font-weight:300; color:#557C29; text-align:center; padding:18px 0 30px 0;">Ideal for individuals, couples and smaller households who want to organize photos, preserve recipes and build their family tree in one place.</div>
+        <a class="btn-card" href="#" target="_blank" style="display:inline-block; width:354px; height:62px; line-height:62px; background-color:#557C29; border-radius:10px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:19px; font-weight:700; letter-spacing:0.4px; color:#ffffff; text-align:center;">CHOOSE THIS PLAN</a>
+      </div>
+    </div>
 
-</table>
+    <!-- SPACER 1 -> 2 (60px) -->
+    <div style="height:60px; line-height:60px; font-size:0;">&nbsp;</div>
+
+    <!-- CARD 2: FAMILY (440px) -->
+    <div class="plan-card-wrap" style="width:500px; height:440px; margin:0 auto; position:relative;">
+      <div style="position:relative; z-index:2; text-align:center; margin-bottom:-26px; height:52px;">
+        <span style="display:inline-block; height:52px; line-height:52px; padding:0 36px; background-color:#557C29; border-radius:8px; font-family:'Abygaer', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:29px; font-weight:400; color:#ffffff; letter-spacing:0.2px;">Family</span>
+      </div>
+      <div class="plan-card-box" style="height:414px; padding:54px 36px 40px 36px;">
+        <div style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:21px; line-height:26px; font-weight:700; color:#557C29; text-align:center;">50 GB Storage</div>
+        <div class="plan-desc" style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:19.5px; line-height:29px; font-weight:300; color:#557C29; text-align:center; padding:18px 0 32px 0;">For newlyweds, growing families and the relative who keeps everyone&rsquo;s memories. Invite your loved ones to share photos, add to the family tree and keep your family&rsquo;s memories together.</div>
+        <a class="btn-card" href="#" target="_blank" style="display:inline-block; width:354px; height:62px; line-height:62px; background-color:#557C29; border-radius:10px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:19px; font-weight:700; letter-spacing:0.4px; color:#ffffff; text-align:center;">CHOOSE THIS PLAN</a>
+      </div>
+    </div>
+
+    <!-- SPACER 2 -> 3 (60px) -->
+    <div style="height:60px; line-height:60px; font-size:0;">&nbsp;</div>
+
+    <!-- CARD 3: FAMILY PLUS (440px) -->
+    <div class="plan-card-wrap" style="width:500px; height:440px; margin:0 auto; position:relative;">
+      <div style="position:relative; z-index:2; text-align:center; margin-bottom:-26px; height:52px;">
+        <span style="display:inline-block; height:52px; line-height:52px; padding:0 28px; background-color:#557C29; border-radius:8px; font-family:'Abygaer', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-size:29px; font-weight:400; color:#ffffff; letter-spacing:0.2px;">Family Plus</span>
+      </div>
+      <div class="plan-card-box" style="height:414px; padding:54px 30px 40px 30px;">
+        <div style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:21px; line-height:26px; font-weight:700; color:#557C29; text-align:center;">200 GB Storage</div>
+        <div class="plan-desc" style="font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:19.5px; line-height:29px; font-weight:300; color:#557C29; text-align:center; padding:18px 0 32px 0;">For big families with years of photos and stories, bring more relatives and generations together. Build a richer family archive while making it easier for everyone to share, contribute, and stay connected.</div>
+        <a class="btn-card" href="#" target="_blank" style="display:inline-block; width:354px; height:62px; line-height:62px; background-color:#557C29; border-radius:10px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:19px; font-weight:700; letter-spacing:0.4px; color:#ffffff; text-align:center;">CHOOSE THIS PLAN</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== DISCOVER OUR PLANS + PEEKING WATERMARK (178px) ===== -->
+  <div style="width:100%; height:178px; position:relative; overflow:hidden; background-color:#ffffff;">
+    <!-- CTA Button -->
+    <div style="padding:38px 20px 0 20px; text-align:center; position:relative; z-index:2;">
+      <a class="btn-cta" href="#" target="_blank" style="display:inline-block; width:386px; height:62px; line-height:62px; background-color:#557C29; border-radius:10px; font-family:'Poppins', Helvetica, Arial, sans-serif; font-size:19px; font-weight:700; letter-spacing:0.4px; color:#ffffff; text-align:center;">DISCOVER OUR PLANS</a>
+    </div>
+    <!-- Faint DNA-tree watermark peeking above wave crest -->
+    <img src="images/Vector.png" width="144" alt="" style="position:absolute; bottom:-60px; left:50%; transform:translateX(-50%); width:144px; height:auto; pointer-events:none; z-index:1;" />
+  </div>
+
+  <!-- ===== 4. FOOTER (Curved Wave Cutout + Dark Textured Background, 444px) ===== -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td align="center" valign="top" class="footer-td" height="444" style="height: 444px; background-color: #1c2110; background-image: url('images/Footer_2.png'); background-position: center bottom; background-size: cover; background-repeat: no-repeat; padding: 0;">
+
+        <!-- Seamless White Wave Mask Over Footer Texture -->
+        <svg viewBox="0 0 600 72" width="600" height="72" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 72px; margin: -1px 0 0 0;">
+          <path d="M0,0 L600,0 L600,32 C555,18 505,4 440,5 C355,6 275,68 188,68 C115,68 58,36 0,14 Z" fill="#ffffff"/>
+        </svg>
+
+        <div class="footer-inner" style="padding: 18px 24px 32px 24px; text-align: center;">
+          <!-- Footer Logo: green DNA-tree + white "MY KINSHIPS" wordmark using images/Group.png -->
+          <div style="position: relative; display: inline-block; width: 225px; max-width: 100%; margin: 0 auto 34px auto; line-height: 0; font-size: 0;">
+            <img src="images/Group.png" alt="MyKinships" width="225" style="width: 225px; max-width: 100%; height: auto; display: block;">
+            <img src="images/Group.png" alt="" aria-hidden="true" width="225" style="position: absolute; top: 0; left: 0; width: 100%; height: auto; display: block; filter: brightness(0) invert(1); -webkit-clip-path: polygon(25.4% 53.5%, 100% 53.5%, 100% 100%, 25.4% 100%); clip-path: polygon(25.4% 53.5%, 100% 53.5%, 100% 100%, 25.4% 100%); pointer-events: none;">
+          </div>
+
+          <!-- Social Icons (Facebook & Instagram) -->
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto 30px auto;">
+            <tr>
+              <td align="center" style="padding: 0 9px;">
+                <a href="https://facebook.com" target="_blank" aria-label="Facebook" style="display: inline-block; width: 40px; height: 40px; border: 1.5px solid #ffffff; border-radius: 50%; text-align: center; padding-top: 9px; box-sizing: border-box;">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="#ffffff" aria-hidden="true" style="display: block; margin: 0 auto;">
+                    <path d="M14.2 21v-8.1h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.5 1.6-1.5h1.7V3.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2H8.1v3.2h2.7V21h3.4z"/>
+                  </svg>
+                </a>
+              </td>
+              <td align="center" style="padding: 0 9px;">
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram" style="display: inline-block; width: 40px; height: 40px; border: 1.5px solid #ffffff; border-radius: 50%; text-align: center; padding-top: 9px; box-sizing: border-box;">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block; margin: 0 auto;">
+                    <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="#ffffff" stroke="none"></circle>
+                  </svg>
+                </a>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Address & Copyright -->
+          <p style="margin: 0 0 10px 0; font-family: 'Poppins', Arial, Helvetica, sans-serif; font-size: 15px; line-height: 22px; font-weight: 400; color: #ffffff;">
+            2435 Iron Point Rd, Folsom, CA 95630
+          </p>
+          <p style="margin: 0 0 14px 0; font-family: 'Poppins', Arial, Helvetica, sans-serif; font-size: 15px; line-height: 22px; font-weight: 400; color: #ffffff;">
+            &copy; 2026, MyKinships
+          </p>
+
+          <!-- Legal Links -->
+          <p style="margin: 0; font-family: 'Poppins', Arial, Helvetica, sans-serif; font-size: 15px; line-height: 22px; font-weight: 400; color: #ffffff;">
+            <a href="https://mykinships.com/privacy" target="_blank" style="color: #ffffff; text-decoration: underline;">Privacy Policy</a>
+            &nbsp;|&nbsp;
+            <a href="https://mykinships.com/unsubscribe" target="_blank" style="color: #ffffff; text-decoration: underline;">Unsubscribe</a>
+            &nbsp;|&nbsp;
+            <a href="https://mykinships.com/terms" target="_blank" style="color: #ffffff; text-decoration: underline;">Terms and Conditions</a>
+          </p>
+        </div>
+
+      </td>
+    </tr>
+  </table>
+
+</div>
+
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>
 </table>
